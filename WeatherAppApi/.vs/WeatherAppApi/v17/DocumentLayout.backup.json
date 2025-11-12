@@ -1,0 +1,155 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppApi\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D11DD941-CF51-4211-930D-E4E86D476875}|WeatherAppApi.csproj|c:\\users\\kushi\\onedrive\\desktop\\projects\\weatherapp\\weatherappapi\\services\\weatherservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D11DD941-CF51-4211-930D-E4E86D476875}|WeatherAppApi.csproj|solutionrelative:services\\weatherservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D11DD941-CF51-4211-930D-E4E86D476875}|WeatherAppApi.csproj|c:\\users\\kushi\\onedrive\\desktop\\projects\\weatherapp\\weatherappapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D11DD941-CF51-4211-930D-E4E86D476875}|WeatherAppApi.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D11DD941-CF51-4211-930D-E4E86D476875}|WeatherAppApi.csproj|c:\\users\\kushi\\onedrive\\desktop\\projects\\weatherapp\\weatherappapi\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{D11DD941-CF51-4211-930D-E4E86D476875}|WeatherAppApi.csproj|solutionrelative:properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D11DD941-CF51-4211-930D-E4E86D476875}|WeatherAppApi.csproj|c:\\users\\kushi\\onedrive\\desktop\\projects\\weatherapp\\weatherappapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{D11DD941-CF51-4211-930D-E4E86D476875}|WeatherAppApi.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D11DD941-CF51-4211-930D-E4E86D476875}|WeatherAppApi.csproj|c:\\users\\kushi\\onedrive\\desktop\\projects\\weatherapp\\weatherappapi\\models\\weathermodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D11DD941-CF51-4211-930D-E4E86D476875}|WeatherAppApi.csproj|solutionrelative:models\\weathermodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D11DD941-CF51-4211-930D-E4E86D476875}|WeatherAppApi.csproj|c:\\users\\kushi\\onedrive\\desktop\\projects\\weatherapp\\weatherappapi\\services\\iweatherservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D11DD941-CF51-4211-930D-E4E86D476875}|WeatherAppApi.csproj|solutionrelative:services\\iweatherservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D11DD941-CF51-4211-930D-E4E86D476875}|WeatherAppApi.csproj|c:\\users\\kushi\\onedrive\\desktop\\projects\\weatherapp\\weatherappapi\\controllers\\weathercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D11DD941-CF51-4211-930D-E4E86D476875}|WeatherAppApi.csproj|solutionrelative:controllers\\weathercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D11DD941-CF51-4211-930D-E4E86D476875}|WeatherAppApi.csproj|c:\\users\\kushi\\onedrive\\desktop\\projects\\weatherapp\\weatherappapi\\weatherappapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{D11DD941-CF51-4211-930D-E4E86D476875}|WeatherAppApi.csproj|solutionrelative:weatherappapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "WeatherController.cs",
+              "DocumentMoniker": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppApi\\Controllers\\WeatherController.cs",
+              "RelativeDocumentMoniker": "Controllers\\WeatherController.cs",
+              "ToolTip": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppApi\\Controllers\\WeatherController.cs",
+              "RelativeToolTip": "Controllers\\WeatherController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-21T04:42:19.13Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppApi\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppApi\\Properties\\launchSettings.json",
+              "RelativeToolTip": "Properties\\launchSettings.json",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB4AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-05-21T05:38:10.115Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppApi\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppApi\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAwwCQAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-21T04:18:08.817Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppApi\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppApi\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-05-21T04:31:01.441Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "WeatherModels.cs",
+              "DocumentMoniker": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppApi\\Models\\WeatherModels.cs",
+              "RelativeDocumentMoniker": "Models\\WeatherModels.cs",
+              "ToolTip": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppApi\\Models\\WeatherModels.cs",
+              "RelativeToolTip": "Models\\WeatherModels.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAA0wB8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-21T04:17:59.157Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "WeatherService.cs",
+              "DocumentMoniker": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppApi\\Services\\WeatherService.cs",
+              "RelativeDocumentMoniker": "Services\\WeatherService.cs",
+              "ToolTip": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppApi\\Services\\WeatherService.cs*",
+              "RelativeToolTip": "Services\\WeatherService.cs*",
+              "ViewState": "AgIAADgAAAAAAAAAAAAwwFYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-21T04:41:51.076Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "IWeatherService.cs",
+              "DocumentMoniker": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppApi\\Services\\IWeatherService.cs",
+              "RelativeDocumentMoniker": "Services\\IWeatherService.cs",
+              "ToolTip": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppApi\\Services\\IWeatherService.cs",
+              "RelativeToolTip": "Services\\IWeatherService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-21T10:51:19.025Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "WeatherAppApi.csproj",
+              "DocumentMoniker": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppApi\\WeatherAppApi.csproj",
+              "RelativeDocumentMoniker": "WeatherAppApi.csproj",
+              "ToolTip": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppApi\\WeatherAppApi.csproj",
+              "RelativeToolTip": "WeatherAppApi.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-05-21T04:41:32.338Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

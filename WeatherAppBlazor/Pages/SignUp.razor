@@ -1,0 +1,93 @@
+﻿@page "/signup"
+@using Supabase
+@using Supabase.Gotrue
+@using MudBlazor
+@using System.ComponentModel.DataAnnotations
+@inject Supabase.Client SupabaseClient
+@inject NavigationManager Navigation
+@inject ISnackbar Snackbar
+
+<MudThemeProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<MudContainer MaxWidth="MaxWidth.Small" Class="d-flex flex-column align-center justify-center" Style="min-height: 100vh; background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/images/cosmic-background.jpg') no-repeat center center fixed; background-size: 100% 100%;">
+    <MudCard Elevation="5" Class="pa-6" Style="width: 100%; max-width: 400px; background: rgba(255, 255, 255, 0.95); border-radius: 12px;">
+        <MudText Typo="Typo.h5" Align="Align.Center" Class="mb-4">Sign Up</MudText>
+        <MudForm @ref="form" @bind-IsValid="@isValid">
+            <MudTextField @bind-Value="username" Label="Username" Variant="Variant.Outlined" Margin="Margin.Dense" Class="mb-4" Required="true" RequiredError="Username is required!" />
+            <MudTextField @bind-Value="email" Label="Email" Variant="Variant.Outlined" Margin="Margin.Dense" Class="mb-4" InputType="InputType.Email" Required="true" RequiredError="Email is required!" Validation="@(new EmailAddressAttribute() { ErrorMessage = "Invalid email address" })" />
+            <MudTextField @bind-Value="password" Label="Password" Variant="Variant.Outlined" Margin="Margin.Dense" Class="mb-4" InputType="InputType.Password" Required="true" RequiredError="Password is required!" Validation="@(new Func<string, string>(password => password.Length >= 6 ? null : "Password must be at least 6 characters"))" />
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SignUpUser" Disabled="@(!isValid || loading)" Class="mb-4" FullWidth="true">Sign Up</MudButton>
+        </MudForm>
+        @if (loading)
+        {
+            <MudProgressCircular Color="Color.Primary" Indeterminate="true" Size="Size.Small" Class="mb-4" />
+        }
+        <MudText Align="Align.Center">
+            Already have an account? <MudLink Href="/login">Login</MudLink>
+        </MudText>
+    </MudCard>
+</MudContainer>
+
+@code {
+    private MudForm form;
+    private bool isValid;
+    private string username = string.Empty;
+    private string email = string.Empty;
+    private string password = string.Empty;
+    private bool loading = false;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                await SupabaseClient.InitializeAsync();
+                if (SupabaseClient.Auth.CurrentSession != null)
+                {
+                    Navigation.NavigateTo("/");
+                }
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Initialization failed: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task SignUpUser()
+    {
+        loading = true;
+        try
+        {
+            // Pass username as user metadata via SignUpOptions
+            var options = new SignUpOptions
+                {
+                    Data = new Dictionary<string, object>
+                {
+                    { "username", username }
+                }
+                };
+            var response = await SupabaseClient.Auth.SignUp(email, password, options);
+            if (response != null)
+            {
+                Snackbar.Add("Sign-up successful! Please check your email to confirm.", Severity.Success);
+                Navigation.NavigateTo("/login");
+            }
+            else
+            {
+                Snackbar.Add("Sign-up failed. Please try again.", Severity.Error);
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Sign-up failed: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+}

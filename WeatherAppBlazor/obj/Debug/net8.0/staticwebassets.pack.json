@@ -1,0 +1,73 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppCombined\\WeatherAppBlazor\\bin\\Debug\\net8.0\\wwwroot\\_framework\\blazor.webassembly.js",
+      "PackagePath": "staticwebassets\\_framework\\blazor.webassembly.js"
+    },
+    {
+      "Id": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppCombined\\WeatherAppBlazor\\obj\\Debug\\net8.0\\scopedcss\\bundle\\WeatherAppBlazor.styles.css",
+      "PackagePath": "staticwebassets\\WeatherAppBlazor.styles.css"
+    },
+    {
+      "Id": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppCombined\\WeatherAppBlazor\\wwwroot\\appsettings.json",
+      "PackagePath": "staticwebassets\\appsettings.json"
+    },
+    {
+      "Id": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppCombined\\WeatherAppBlazor\\wwwroot\\css\\app.css",
+      "PackagePath": "staticwebassets\\css\\app.css"
+    },
+    {
+      "Id": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppCombined\\WeatherAppBlazor\\wwwroot\\css\\bootstrap\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppCombined\\WeatherAppBlazor\\wwwroot\\css\\bootstrap\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppCombined\\WeatherAppBlazor\\wwwroot\\favicon.ico",
+      "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppCombined\\WeatherAppBlazor\\wwwroot\\favicon.png",
+      "PackagePath": "staticwebassets\\favicon.png"
+    },
+    {
+      "Id": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppCombined\\WeatherAppBlazor\\wwwroot\\icon-192.png",
+      "PackagePath": "staticwebassets\\icon-192.png"
+    },
+    {
+      "Id": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppCombined\\WeatherAppBlazor\\wwwroot\\images\\cosmic-background.jpg",
+      "PackagePath": "staticwebassets\\images\\cosmic-background.jpg"
+    },
+    {
+      "Id": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppCombined\\WeatherAppBlazor\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "C:\\Users\\kushi\\OneDrive\\Desktop\\projects\\WeatherApp\\WeatherAppCombined\\WeatherAppBlazor\\wwwroot\\sample-data\\weather.json",
+      "PackagePath": "staticwebassets\\sample-data\\weather.json"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.WeatherAppBlazor.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.WeatherAppBlazor.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.WeatherAppBlazor.props",
+      "PackagePath": "build\\WeatherAppBlazor.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.WeatherAppBlazor.props",
+      "PackagePath": "buildMultiTargeting\\WeatherAppBlazor.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.WeatherAppBlazor.props",
+      "PackagePath": "buildTransitive\\WeatherAppBlazor.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

@@ -1,0 +1,363 @@
+﻿@page "/"
+@using WeatherAppBlazor.Models
+@using MudBlazor
+@using Supabase
+@inject Supabase.Client SupabaseClient
+@inject NavigationManager Navigation
+@inject ISnackbar Snackbar
+@inject HttpClient HttpClient
+
+<MudThemeProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<ErrorBoundary>
+    <ChildContent>
+        <MudContainer MaxWidth="MaxWidth.Large" Class="d-flex flex-column align-center" Style="background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/images/cosmic-background.jpg') no-repeat center center fixed; background-size: 100% 100%; min-height: 100vh; padding: 2rem; position: relative;">
+            <!-- Sign-Out Button -->
+            <MudButton Variant="Variant.Text" Color="Color.Secondary" OnClick="SignOut" Style="position: absolute; top: 1rem; right: 1rem; color: white;">
+                <MudIcon Icon="@Icons.Material.Filled.Logout" Class="mr-2" />
+                Sign Out
+            </MudButton>
+
+            <!-- App Title -->
+            <MudText Typo="Typo.h4" Align="Align.Center" Class="mb-4" Style="color: white; font-weight: bold;">Weather App</MudText>
+
+            <!-- Search Bar -->
+            <MudPaper Elevation="2" Class="mb-4 pa-3" Style="max-width: 500px; width: 100%; background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(200, 200, 200, 0.7)); border-radius: 20px;">
+                <MudForm Class="d-flex align-center">
+                    <MudTextField @bind-Value="city" Label="Enter City" Variant="Variant.Outlined" Margin="Margin.Dense" Class="mr-2" Immediate="true" Style="flex-grow: 1;" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" AdornmentColor="Color.Primary" />
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="FetchWeather" Disabled="@loading">Search</MudButton>
+                </MudForm>
+                @if (searchInitiated)
+                {
+                    <MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="mt-2" Style="height: 4px;" />
+                }
+            </MudPaper>
+
+            <!-- Search History -->
+            <MudText Typo="Typo.h6" Class="my-2" Style="color: white; text-decoration: underline;">Search History</MudText>
+            @if (historyLoading)
+            {
+                <MudProgressCircular Color="Color.Secondary" Indeterminate="true" Size="Size.Small" Class="my-2" />
+            }
+            else if (searchHistory != null && searchHistory.Any())
+            {
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var historyCity in searchHistory)
+                    {
+                        <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small" OnClick="@(() => SelectCityFromHistory(historyCity))">@historyCity</MudButton>
+                    }
+                </div>
+            }
+            else
+            {
+                <MudText Style="color: white;">No search history available.</MudText>
+            }
+
+            @if (loading)
+            {
+                <MudProgressCircular Color="Color.Primary" Indeterminate="true" Class="my-4" />
+            }
+            else if (weatherResponse != null)
+            {
+                <!-- Current Weather Card -->
+                <MudCard Elevation="5" Class="my-4" Style="@WeatherCardStyle">
+                    <MudCardMedia Image="@weatherResponse.CityPhotoUrl" Height="200" Style="border-radius: 12px 12px 0 0;" OnError="@(() => Snackbar.Add("Failed to load city image.", Severity.Warning))" />
+                    <MudCardContent>
+                        <MudText Typo="Typo.h5" Align="Align.Center">@weatherResponse.City, @weatherResponse.Country</MudText>
+                        <MudText Typo="Typo.body1" Align="Align.Center">@weatherResponse.Temperature:C°C</MudText>
+                        <MudImage Src="@GetWeatherConditionImage()" Height="50" Width="50" Class="mx-auto d-block" OnError="@(() => Snackbar.Add("Failed to load weather icon.", Severity.Warning))" />
+                        <MudText Typo="Typo.body2" Align="Align.Center">@weatherResponse.Description</MudText>
+                        <MudText Typo="Typo.body2" Align="Align.Center">Humidity: @weatherResponse.Humidity%</MudText>
+                        <MudText Typo="Typo.body2" Align="Align.Center">Wind Speed: @weatherResponse.WindSpeed m/s</MudText>
+                    </MudCardContent>
+                </MudCard>
+
+                <!-- Forecast Section -->
+                <MudText Typo="Typo.h6" Class="my-4" Style="color: white;">5-Day Forecast</MudText>
+                <MudGrid>
+                    @foreach (var forecast in weatherResponse.Forecast ?? new List<ForecastItem>())
+                    {
+                        <MudItem xs="12" sm="6" md="4" lg="3">
+                            <MudCard Elevation="3" Style="@ForecastCardStyle(forecast.WeatherBackgroundUrl)">
+                                <MudCardContent>
+                                    <MudText Align="Align.Center" Style="color: white;">@forecast.DateTime.ToString("ddd, MMM dd")</MudText>
+                                    <MudImage Src="@GetWeatherConditionImage(forecast.Icon)" Height="40" Width="40" Class="mx-auto d-block" OnError="@(() => Snackbar.Add("Failed to load forecast icon.", Severity.Warning))" />
+                                    <MudText Align="Align.Center" Style="color: white;">@forecast.Temperature:C°C</MudText>
+                                    <MudText Align="Align.Center" Style="color: white;">@forecast.Description</MudText>
+                                </MudCardContent>
+                            </MudCard>
+                        </MudItem>
+                    }
+                </MudGrid>
+            }
+            else if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <MudAlert Severity="Severity.Error" Class="my-4" Style="max-width: 500px;">@errorMessage</MudAlert>
+            }
+        </MudContainer>
+    </ChildContent>
+    <ErrorContent>
+        <MudAlert Severity="Severity.Error" Class="my-4 mx-auto" Style="max-width: 500px;">
+            An error occurred while rendering the page. Please try refreshing the page or check the browser console for details.
+        </MudAlert>
+    </ErrorContent>
+</ErrorBoundary>
+
+@code {
+    private string city = string.Empty;
+    private bool loading = false;
+    private bool historyLoading = true;
+    private bool searchInitiated = false;
+    private string errorMessage = string.Empty;
+    private WeatherResponse weatherResponse;
+    private List<string> searchHistory = new List<string>();
+    private string currentUserId;
+
+    private string WeatherCardStyle => weatherResponse?.WeatherBackgroundUrl != null
+        ? $"max-width: 600px; width: 100%; background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('{weatherResponse.WeatherBackgroundUrl}') no-repeat center center; background-size: cover; border-radius: 12px; color: white;"
+        : "max-width: 600px; width: 100%; background: rgba(255, 255, 255, 0.95); border-radius: 12px;";
+
+    private string ForecastCardStyle(string backgroundUrl) => backgroundUrl != null
+        ? $"background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('{backgroundUrl}') no-repeat center center; background-size: cover; border-radius: 12px; color: white;"
+        : "background: rgba(255, 255, 255, 0.95); border-radius: 12px;";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                await SupabaseClient.InitializeAsync();
+                if (SupabaseClient.Auth.CurrentSession == null)
+                {
+                    Navigation.NavigateTo("/login");
+                }
+                else
+                {
+                    // Get the current user's ID
+                    currentUserId = SupabaseClient.Auth.CurrentUser?.Id;
+                    if (string.IsNullOrEmpty(currentUserId))
+                    {
+                        throw new Exception("User ID not found.");
+                    }
+                    // Load search history from Supabase
+                    await LoadSearchHistory();
+                }
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Initialization failed: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task LoadSearchHistory()
+    {
+        historyLoading = true;
+        try
+        {
+            // Fetch search history for the current user, sorted by most recent
+            var response = await SupabaseClient
+                .From<SearchHistory>()
+                .Where(x => x.UserId == currentUserId)
+                .Order(x => x.SearchedAt, Supabase.Postgrest.Constants.Ordering.Descending)
+                .Limit(10) // Limit to the 10 most recent searches
+                .Get();
+
+            // Extract city names
+            searchHistory = response.Models
+                .Select(x => x.City)
+                .Distinct()
+                .ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Failed to load search history: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            historyLoading = false;
+        }
+    }
+
+    private async Task SelectCityFromHistory(string selectedCity)
+    {
+        city = selectedCity;
+        await FetchWeather();
+    }
+
+    private async Task FetchWeather()
+    {
+        if (string.IsNullOrWhiteSpace(city))
+        {
+            Snackbar.Add("Please enter a city.", Severity.Warning);
+            return;
+        }
+
+        // Show the search-initiated animation
+        searchInitiated = true;
+        await Task.Delay(500); // Brief delay to make the linear animation visible
+
+        loading = true;
+        searchInitiated = false;
+        errorMessage = string.Empty;
+        weatherResponse = null;
+
+        try
+        {
+            // Fetch current weather
+            var weatherUrl = $"https://api.openweathermap.org/data/2.5/weather?q={city}&appid=0e34d69b58a818018d680556afcef710";
+            var weatherData = await HttpClient.GetFromJsonAsync<WeatherData>(weatherUrl);
+            if (weatherData == null)
+            {
+                throw new Exception("Failed to fetch weather data.");
+            }
+
+            // Fetch 5-day forecast
+            var forecastUrl = $"https://api.openweathermap.org/data/2.5/forecast?q={city}&appid=0e34d69b58a818018d680556afcef710";
+            var forecastData = await HttpClient.GetFromJsonAsync<ForecastData>(forecastUrl);
+            if (forecastData == null)
+            {
+                throw new Exception("Failed to fetch forecast data.");
+            }
+
+            // Fetch city image from Unsplash
+            string cityPhotoUrl = "https://picsum.photos/600/200"; // Fallback image
+            var unsplashCityUrl = $"https://api.unsplash.com/search/photos?query={Uri.EscapeDataString(city)} cityscape&client_id=DRYCAiEl3AyjgB5HlCfQ9HR9_OqmQEJtTHPnhZj9Pf0";
+            var unsplashCityResponse = await HttpClient.GetFromJsonAsync<UnsplashResponse>(unsplashCityUrl);
+            if (unsplashCityResponse != null && unsplashCityResponse.Results.Any())
+            {
+                cityPhotoUrl = unsplashCityResponse.Results[0].Urls.Regular;
+            }
+
+            // Fetch weather background image from Unsplash
+            string weatherBackgroundUrl = "https://picsum.photos/600/400"; // Fallback image
+            var weatherQuery = GetWeatherBackgroundQuery(weatherData.weather[0].description);
+            var unsplashWeatherUrl = $"https://api.unsplash.com/search/photos?query={Uri.EscapeDataString(weatherQuery)}&client_id=DRYCAiEl3AyjgB5HlCfQ9HR9_OqmQEJtTHPnhZj9Pf0";
+            var unsplashWeatherResponse = await HttpClient.GetFromJsonAsync<UnsplashResponse>(unsplashWeatherUrl);
+            if (unsplashWeatherResponse != null && unsplashWeatherResponse.Results.Any())
+            {
+                weatherBackgroundUrl = unsplashWeatherResponse.Results[0].Urls.Regular;
+            }
+
+            // Transform forecast data into ForecastItems (5-day forecast, one per day)
+            var forecastItems = new List<ForecastItem>();
+            var dailyForecasts = forecastData.list
+                .GroupBy(f => DateTime.Parse(f.dt_txt).Date)
+                .Take(5); // Take 5 days
+
+            foreach (var daily in dailyForecasts)
+            {
+                var firstEntry = daily.First();
+                string forecastBackgroundUrl = "https://picsum.photos/600/400"; // Fallback image
+                var forecastWeatherQuery = GetWeatherBackgroundQuery(firstEntry.weather[0].description);
+                var forecastUnsplashUrl = $"https://api.unsplash.com/search/photos?query={Uri.EscapeDataString(forecastWeatherQuery)}&client_id=DRYCAiEl3AyjgB5HlCfQ9HR9_OqmQEJtTHPnhZj9Pf0";
+                var forecastUnsplashResponse = await HttpClient.GetFromJsonAsync<UnsplashResponse>(forecastUnsplashUrl);
+                if (forecastUnsplashResponse != null && forecastUnsplashResponse.Results.Any())
+                {
+                    forecastBackgroundUrl = forecastUnsplashResponse.Results[0].Urls.Regular;
+                }
+
+                forecastItems.Add(new ForecastItem
+                    {
+                        DateTime = DateTime.Parse(firstEntry.dt_txt),
+                        Temperature = Math.Round(firstEntry.main.temp - 273.15, 1), // Convert Kelvin to Celsius
+                        Description = firstEntry.weather[0].description,
+                        Icon = firstEntry.weather[0].icon,
+                        WeatherBackgroundUrl = forecastBackgroundUrl
+                    });
+            }
+
+            // Transform weather data into WeatherResponse
+            weatherResponse = new WeatherResponse
+                {
+                    City = weatherData.name,
+                    Country = weatherData.sys.country,
+                    Temperature = Math.Round(weatherData.main.temp - 273.15, 1), // Convert Kelvin to Celsius
+                    Description = weatherData.weather[0].description,
+                    Humidity = weatherData.main.humidity,
+                    WindSpeed = weatherData.wind.speed,
+                    Icon = weatherData.weather[0].icon,
+                    CityPhotoUrl = cityPhotoUrl,
+                    WeatherBackgroundUrl = weatherBackgroundUrl,
+                    Forecast = forecastItems
+                };
+
+            // Save the city to Supabase search history
+            await SaveCityToSearchHistory(city);
+
+            // Reload search history to reflect the new entry
+            await LoadSearchHistory();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error fetching weather: {ex.Message}";
+            Snackbar.Add(errorMessage, Severity.Error);
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private async Task SaveCityToSearchHistory(string cityToSave)
+    {
+        try
+        {
+            var searchEntry = new SearchHistory
+                {
+                    UserId = currentUserId,
+                    City = cityToSave,
+                    SearchedAt = DateTime.UtcNow
+                };
+            await SupabaseClient
+                .From<SearchHistory>()
+                .Insert(searchEntry);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Failed to save city to search history: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private async Task SignOut()
+    {
+        try
+        {
+            await Task.Run(() => SupabaseClient.Auth.SignOut());
+            Navigation.NavigateTo("/login");
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Sign-out failed: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private string GetWeatherConditionImage(string iconCode = null)
+    {
+        iconCode ??= weatherResponse?.Icon;
+        if (string.IsNullOrEmpty(iconCode))
+        {
+            return "https://openweathermap.org/img/wn/01d@2x.png"; // Fallback icon
+        }
+        return $"https://openweathermap.org/img/wn/{iconCode}@2x.png";
+    }
+
+    private string GetWeatherBackgroundQuery(string description)
+    {
+        if (string.IsNullOrEmpty(description))
+        {
+            return "weather";
+        }
+
+        var condition = description.ToLower();
+        if (condition.Contains("clear")) return "sunny sky";
+        if (condition.Contains("cloud")) return "cloudy sky";
+        if (condition.Contains("rain")) return "rainy sky";
+        if (condition.Contains("snow")) return "snowy landscape";
+        if (condition.Contains("thunderstorm")) return "stormy sky";
+        return "weather";
+    }
+}

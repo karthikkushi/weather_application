@@ -1,0 +1,82 @@
+﻿@page "/login"
+@using Supabase
+@using MudBlazor
+@using System.ComponentModel.DataAnnotations
+@inject Supabase.Client SupabaseClient
+@inject NavigationManager Navigation
+@inject ISnackbar Snackbar
+
+<MudThemeProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<MudContainer MaxWidth="MaxWidth.Small" Class="d-flex flex-column align-center justify-center" Style="min-height: 100vh; background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/images/cosmic-background.jpg') no-repeat center center fixed; background-size: 100% 100%;">
+    <MudCard Elevation="5" Class="pa-6" Style="width: 100%; max-width: 400px; background: rgba(255, 255, 255, 0.95); border-radius: 12px;">
+        <MudText Typo="Typo.h5" Align="Align.Center" Class="mb-4">Login</MudText>
+        <MudForm @ref="form" @bind-IsValid="@isValid">
+            <MudTextField @bind-Value="email" Label="Email" Variant="Variant.Outlined" Margin="Margin.Dense" Class="mb-4" InputType="InputType.Email" Required="true" RequiredError="Email is required!" Validation="@(new EmailAddressAttribute() { ErrorMessage = "Invalid email address" })" />
+            <MudTextField @bind-Value="password" Label="Password" Variant="Variant.Outlined" Margin="Margin.Dense" Class="mb-4" InputType="InputType.Password" Required="true" RequiredError="Password is required!" />
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoginUser" Disabled="@(!isValid || loading)" Class="mb-4" FullWidth="true">Login</MudButton>
+        </MudForm>
+        @if (loading)
+        {
+            <MudProgressCircular Color="Color.Primary" Indeterminate="true" Size="Size.Small" Class="mb-4" />
+        }
+        <MudText Align="Align.Center">
+            Don't have an account? <MudLink Href="/signup">Sign Up</MudLink>
+        </MudText>
+    </MudCard>
+</MudContainer>
+
+@code {
+    private MudForm form;
+    private bool isValid;
+    private string email = string.Empty;
+    private string password = string.Empty;
+    private bool loading = false;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                await SupabaseClient.InitializeAsync();
+                if (SupabaseClient.Auth.CurrentSession != null)
+                {
+                    Navigation.NavigateTo("/");
+                }
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Initialization failed: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task LoginUser()
+    {
+        loading = true;
+        try
+        {
+            var response = await SupabaseClient.Auth.SignIn(email, password);
+            if (response != null)
+            {
+                Snackbar.Add("Login successful!", Severity.Success);
+                Navigation.NavigateTo("/");
+            }
+            else
+            {
+                Snackbar.Add("Login failed. Please check your credentials.", Severity.Error);
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Login failed: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+}
